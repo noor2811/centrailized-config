@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: ApiGateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: orderManagement
+              uri: lb://orderManagement
+              predicates:
+                - Path=/order/**
+
+            - id: ProductManagement
+              uri: lb://ProductManagement
+              predicates:
+                - Path=/products/**
+
+
+
+
+
+server:
+  port: 8083
+
+eureka:
+    client:
+      service-url:
+        defaultZone: http://localhost:8761/eureka/
+
